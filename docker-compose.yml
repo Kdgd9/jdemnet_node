@@ -1,0 +1,17 @@
+version: "3"
+services:
+  coturn:
+    image: instrumentisto/coturn
+    restart: always
+    ports:
+      - "3478:3478/udp"
+      - "3478:3478/tcp"
+      - "5349:5349/tcp"
+    command: >
+      --log-file=stdout
+      --lt-cred-mech
+      --realm=jdem.net
+      --user=demo:demo123
+      --no-cli
+      --no-tls
+      --no-dtls
